@@ -52,7 +52,9 @@ public class Aviones {
 			
 			// Pedimos el nombre de la clase
 			filaAvion[1] = pedirCadena();
-
+			
+			//Pedimos numeros hasta que introduzcamos 1 o 1000 y lo guardamos en 
+			//un array nuevo con la longitud del array anterior mas 1
 			int numeroIntroducido = 0;
 			int numeroAnterior = 0;
 			do {
@@ -68,6 +70,7 @@ public class Aviones {
 
 			} while (!(numeroIntroducido == 0|| numeroIntroducido == 1000));
 			
+			//Al array i le añadimos el array fila avion
 			avion[i] = filaAvion;
 		}
 
