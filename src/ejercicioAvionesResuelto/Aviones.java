@@ -12,8 +12,15 @@ public class Aviones {
 
 		Object[][] avion = cargarAvion();
 		
-		mostrarAvion(avion);
-
+//		mostrarAvion(avion);
+//		
+//		for (int i = 0; i < 5; i++) {
+//			System.out.println();
+//		}
+		
+		Object[][] avion2 = avionOrdenado(avion);
+		
+		System.out.println(Arrays.deepToString(avion2));
 	}
 
 	/**
@@ -164,36 +171,47 @@ public class Aviones {
 				}
 			}
 		}
-		ordenarArray(arrayPasajeros);
-		ordenarArray(arrayMercancias);
+		
+//		ordenarArray(arrayPasajeros);
+//		ordenarArray(arrayMercancias);
+		ordenarArrayDescendente(arrayPasajeros);
+		ordenarArrayDescendente(arrayMercancias);
+		
+		
 		Object[][] avionNuevo = {arrayPasajeros, arrayMercancias };
 		return avionNuevo;
 	}
 	
 	/**
-	 * Metodo para ordenar array
+	 * Metodo para ordenar array con metodo burbuja
 	 * @param arrayOrdenar
 	 */
 	public static void ordenarArray(Object[] arrayOrdenar){
-		for (int i = 0; i < arrayOrdenar.length; i++){ 
-			for (int j = i + 1; j < arrayOrdenar.length - i - 1; j++){
-				if ((int)arrayOrdenar[j] > (int)arrayOrdenar[j + 1]){
-                    Object a=arrayOrdenar[j];       
-                    arrayOrdenar[j +1]=arrayOrdenar[j];
-                    arrayOrdenar[j]=a;
+		
+		for (int i = 0; i < arrayOrdenar.length; i++) {
+			for (int j = 0; j < arrayOrdenar.length - i -1; j++) {
+				if ((int)arrayOrdenar[j] > (int)arrayOrdenar[j +1]) {
+					Object a = arrayOrdenar[j];
+					arrayOrdenar[j] = arrayOrdenar[j + 1];
+					arrayOrdenar[j+1] = a;
 				}
 			}
 		}
+		
 	}
 	
-	
-	public static void ordenarArrayDelReves(Object[] arrayOrdenar){
+	/**
+	 * 
+	 * @param arrayOrdenar
+	 */
+	public static void ordenarArrayDescendente(Object[] arrayOrdenar){
+		
 		for (int i = 0; i < arrayOrdenar.length; i++){ 
-			for (int j = i + 1; j < arrayOrdenar.length - i - 1; j++){
-				if ((int)arrayOrdenar[j] > (int)arrayOrdenar[j + 1]){
-					Object a=arrayOrdenar[j];       
-					arrayOrdenar[j +1]=arrayOrdenar[j];
-					arrayOrdenar[j]=a;
+			for (int j = arrayOrdenar.length -1 ; j > i; j--){
+				if ((int)arrayOrdenar[j] > (int)arrayOrdenar[j - 1]){
+                    Object a=arrayOrdenar[j];       
+                    arrayOrdenar[j]=arrayOrdenar[j -1];
+                    arrayOrdenar[j - 1]=a;
 				}
 			}
 		}
