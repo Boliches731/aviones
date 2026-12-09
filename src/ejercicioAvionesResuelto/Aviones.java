@@ -12,7 +12,7 @@ public class Aviones {
 
 		Object[][] avion = cargarAvion();
 		
-		System.out.println(Arrays.deepToString(avion));
+		mostrarAvion(avion);
 
 	}
 
@@ -107,6 +107,10 @@ public class Aviones {
 		return numero;
 	}
 	
+	/**
+	 * Creo un metodo para pedir cadena
+	 * @return
+	 */
 	static String pedirCadena() {
 		
 		System.out.println("Intrduce el nombre");
@@ -115,5 +119,88 @@ public class Aviones {
 		
 		return cadena;
 	}
+	
+	/**
+	 * Metodo para mostrar las categorias del avion
+	 * @param avion
+	 */
+	static void mostrarAvion(Object[][] avion) {
+		
+		System.out.println("********************************");
+		System.out.println("********Mostrar Carga***********");
+		
+		for (int i = 0; i < avion.length; i++) {
+			System.out.println(Arrays.toString(avion[i]));
+		}
+		
+	}
+	
+	/**
+	 * Metodo para crear un nuevo array de objetos ordenado
+	 * @param avion
+	 * @return
+	 */
+	public static Object[][] avionOrdenado(Object[][] avion) {
+		int numeroTotalPasajeros = 0;
+		int numeroTotalMercancia = 0;
+		for (int i = 0; i < avion.length; i++) {
+			if ((boolean) avion[i][0]) {
+				numeroTotalMercancia += avion[i].length - 2;
+			} else {
+				numeroTotalPasajeros += avion[i].length - 2;
+			}
+		}
+		Object[] arrayPasajeros = new Object[numeroTotalPasajeros];
+		Object[] arrayMercancias = new Object[numeroTotalMercancia];
+		int indiceMercancias = 0;
+		int indicePasajeros = 0;
+
+		for (int i = 0; i < avion.length; i++) {
+			for (int j = 2; j < avion[i].length; j++) {
+				if ((boolean) avion[i][0]) {
+					arrayMercancias[indiceMercancias++] = avion[i][j];
+				} else {
+					arrayPasajeros[indicePasajeros++] = avion[i][j];
+				}
+			}
+		}
+		ordenarArray(arrayPasajeros);
+		ordenarArray(arrayMercancias);
+		Object[][] avionNuevo = {arrayPasajeros, arrayMercancias };
+		return avionNuevo;
+	}
+	
+	/**
+	 * Metodo para ordenar array
+	 * @param arrayOrdenar
+	 */
+	public static void ordenarArray(Object[] arrayOrdenar){
+		for (int i = 0; i < arrayOrdenar.length; i++){ 
+			for (int j = i + 1; j < arrayOrdenar.length - i - 1; j++){
+				if ((int)arrayOrdenar[j] > (int)arrayOrdenar[j + 1]){
+                    Object a=arrayOrdenar[j];       
+                    arrayOrdenar[j +1]=arrayOrdenar[j];
+                    arrayOrdenar[j]=a;
+				}
+			}
+		}
+	}
+	
+	
+	public static void ordenarArrayDelReves(Object[] arrayOrdenar){
+		for (int i = 0; i < arrayOrdenar.length; i++){ 
+			for (int j = i + 1; j < arrayOrdenar.length - i - 1; j++){
+				if ((int)arrayOrdenar[j] > (int)arrayOrdenar[j + 1]){
+					Object a=arrayOrdenar[j];       
+					arrayOrdenar[j +1]=arrayOrdenar[j];
+					arrayOrdenar[j]=a;
+				}
+			}
+		}
+	}
+	
+	
+	
+	
 
 }
